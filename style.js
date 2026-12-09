@@ -1,3 +1,20 @@
+const hamburgerBtn = document.getElementById("hamburgerBtn");
+const mainNav = document.getElementById("mainNav");
+
+if (hamburgerBtn && mainNav) {
+    hamburgerBtn.addEventListener("click", function () {
+        const isOpen = mainNav.classList.toggle("is-open");
+        hamburgerBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+    });
+
+    mainNav.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+            mainNav.classList.remove("is-open");
+            hamburgerBtn.setAttribute("aria-expanded", "false");
+        });
+    });
+}
+
 const lmsForm = document.getElementById("lmsForm");
 if (lmsForm) {
     lmsForm.addEventListener("submit", function (e) {
