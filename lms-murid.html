@@ -1,157 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LMS Murid - SMK BPPI Baleendah</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <header class="header">
-        <div class="container nav-wrapper">
-            <a href="index.html#Beranda" class="logo">
-                <img src="logosmk.png" alt="Logo SMK BPPI Baleendah">
-                <span>SMK BPPI Baleendah</span>
-            </a>
-            <div class="lms-nav-right" data-default-name="Murid">
-                <span class="lms-user-name" id="headerUserName">Murid</span>
-                <span class="lms-avatar-wa" aria-hidden="true">
-                    <svg viewBox="0 0 24 24">
-                        <circle cx="12" cy="8.2" r="3.8"/>
-                        <path d="M4.5 20.2c0-3.7 3.4-6.2 7.5-6.2s7.5 2.5 7.5 6.2"/>
-                    </svg>
-                </span>
-                <a href="lms.html" class="btn-lms btn-logout">Keluar</a>
-            </div>
+      <div class="container nav-wrapper">
+        <a href="index.html#Beranda" class="logo">
+          <img src="logosmk.png" alt="Logo SMK BPPI Baleendah" />
+          <span>SMK BPPI Baleendah</span>
+        </a>
+        <div class="lms-nav-right" data-default-name="Murid">
+          <span class="lms-user-name" id="headerUserName">Murid</span>
+          <span class="lms-avatar-wa" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <circle cx="12" cy="8.2" r="3.8" />
+              <path d="M4.5 20.2c0-3.7 3.4-6.2 7.5-6.2s7.5 2.5 7.5 6.2" />
+            </svg>
+          </span>
+          <a href="lms.html" class="btn-lms btn-logout">Keluar</a>
         </div>
+      </div>
     </header>
 
     <main id="muridApp" data-role="murid">
-        <section class="section section-alt">
-            <div class="container">
-                <div class="lms-top">
-                    <div>
-                        <h2>LMS Murid</h2>
-                        <p id="sapaanUser">Selamat datang, Pilih jurusan untuk memulai belajar</p>
-                    </div>
-                </div>
-
-                <div id="stepJurusan" class="tentang-card">
-                    <h3>Pilih Jurusan</h3>
-                    <div class="card-grid" id="gridJurusan"></div>
-                </div>
-
-                <div id="stepMapel" class="tentang-card" hidden>
-                    <div class="lms-baris-atas">
-                        <div>
-                            <h3 id="judulMapel">Mata Pelajaran</h3>
-                            <p id="infoGuruMapel" class="lms-subtext"></p>
-                        </div>
-                        <button type="button" class="btn-outline btn-kecil" id="btnKembaliJurusan">Ganti Jurusan</button>
-                    </div>
-                    <div class="lms-pertemuan-bar" id="daftarPertemuan"></div>
-                </div>
-
-                <div id="stepFitur" class="tentang-card" hidden>
-                    <div class="lms-baris-atas">
-                        <h3 id="judulPertemuan">Pertemuan 1</h3>
-                    </div>
-
-                    <div class="lms-tab-menu" id="tabFitur">
-                        <button type="button" class="btn-filter active" data-tab="bahan">Bahan Ajar</button>
-                        <button type="button" class="btn-filter" data-tab="tugas">Tugas</button>
-                        <button type="button" class="btn-filter" data-tab="evaluasi">Evaluasi</button>
-                        <button type="button" class="btn-filter" data-tab="monitoring">Monitoring Kehadiran</button>
-                    </div>
-
-                    <div class="fitur-box" data-fitur="bahan">
-                        <h4>Bahan Ajar</h4>
-                        <p id="isiBahanAjar"></p>
-                        <div class="lms-catatan" id="poinBahanAjar"></div>
-                        <a id="linkFileBahan" href="#" target="_blank" rel="noopener" class="btn-outline btn-kecil lms-link-file">Buka File Bahan Ajar (Drive)</a>
-                    </div>
-
-                    <div class="fitur-box" data-fitur="tugas" hidden>
-                        <h4>Tugas Pertemuan</h4>
-                        <div id="kontenTugas"></div>
-                    </div>
-
-                    <div class="fitur-box" data-fitur="evaluasi" hidden>
-                        <h4>Evaluasi Pertemuan</h4>
-                        <div id="daftarSoalEval" class="soal-list"></div>
-                        <button type="button" class="btn-aksi" id="btnCekEvaluasi">Cek Nilai Evaluasi</button>
-                        <p id="hasilEvaluasi" class="lms-catatan" hidden></p>
-                    </div>
-
-                    <div class="fitur-box" data-fitur="monitoring" hidden>
-                        <h4>Transkrip Kehadiran (Input Guru)</h4>
-                        <p id="ringkasanKehadiran" class="lms-catatan"></p>
-                        <table class="identitas-table" id="tabelKehadiran"></table>
-                    </div>
-                </div>
+      <section class="section section-alt">
+        <div class="container">
+          <div class="lms-top">
+            <div>
+              <h2>LMS Murid</h2>
+              <p id="sapaanUser">
+                Selamat datang, Pilih jurusan untuk memulai belajar
+              </p>
             </div>
-        </section>
+          </div>
+
+          <div id="stepJurusan" class="tentang-card">
+            <h3>Pilih Jurusan</h3>
+            <div class="card-grid" id="gridJurusan"></div>
+          </div>
+
+          <div id="stepMapel" class="tentang-card" hidden>
+            <div class="lms-baris-atas">
+              <div>
+                <h3 id="judulMapel">Mata Pelajaran</h3>
+                <p id="infoGuruMapel" class="lms-subtext"></p>
+              </div>
+              <button
+                type="button"
+                class="btn-outline btn-kecil"
+                id="btnKembaliJurusan"
+              >
+                Ganti Jurusan
+              </button>
+            </div>
+            <div class="lms-pertemuan-bar" id="daftarPertemuan"></div>
+          </div>
+
+          <div id="stepFitur" class="tentang-card" hidden>
+            <div class="lms-baris-atas">
+              <h3 id="judulPertemuan">Pertemuan 1</h3>
+            </div>
+
+            <div class="lms-tab-menu" id="tabFitur">
+              <button type="button" class="btn-filter active" data-tab="bahan">
+                Bahan Ajar
+              </button>
+              <button type="button" class="btn-filter" data-tab="tugas">
+                Tugas
+              </button>
+              <button type="button" class="btn-filter" data-tab="evaluasi">
+                Evaluasi
+              </button>
+              <button type="button" class="btn-filter" data-tab="monitoring">
+                Monitoring Kehadiran
+              </button>
+            </div>
+
+            <div class="fitur-box" data-fitur="bahan">
+              <h4>Bahan Ajar</h4>
+              <p id="isiBahanAjar"></p>
+              <div class="lms-catatan" id="poinBahanAjar"></div>
+              <a
+                id="linkFileBahan"
+                href="#"
+                target="_blank"
+                rel="noopener"
+                class="btn-outline btn-kecil lms-link-file"
+                >Buka File Bahan Ajar (Drive)</a
+              >
+            </div>
+
+            <div class="fitur-box" data-fitur="tugas" hidden>
+              <h4>Tugas Pertemuan</h4>
+              <div id="kontenTugas"></div>
+            </div>
+
+            <div class="fitur-box" data-fitur="evaluasi" hidden>
+              <h4>Evaluasi Pertemuan</h4>
+              <div id="daftarSoalEval" class="soal-list"></div>
+              <button type="button" class="btn-aksi" id="btnCekEvaluasi">
+                Cek Nilai Evaluasi
+              </button>
+              <p id="hasilEvaluasi" class="lms-catatan" hidden></p>
+            </div>
+
+            <div class="fitur-box" data-fitur="monitoring" hidden>
+              <h4>Transkrip Kehadiran (Input Guru)</h4>
+              <p id="ringkasanKehadiran" class="lms-catatan"></p>
+              <table class="identitas-table" id="tabelKehadiran"></table>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer class="footer">
-        <div class="container footer-grid">
-            <div class="footer-links-col">
-                <h3>Navigasi Cepat</h3>
-                <ul class="footer-nav">
-                    <li><a href="index.html#Beranda">Beranda</a></li>
-                    <li><a href="tentang.html">Tentang</a></li>
-                    <li><a href="stafpengajar.html">Staf Pengajar</a></li>
-                    <li><a href="fasilitas.html">Fasilitas</a></li>
-                    <li><a href="ekstrakurikuler.html">Ekstrakurikuler</a></li>
-                    <li><a href="lms.html">Masuk LMS</a></li>
-                </ul>
-            </div>
-
-            <div class="footer-contact-col">
-                <h3>Kontak</h3>
-                <ul class="footer-contact-list">
-                    <li>
-                        <a href="https://wa.me/6285723045600" target="_blank" rel="noopener">
-                            <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.2c1.1.4 2.3.6 3.6.6a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1C10.6 21 3 13.4 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.3.2 2.5.6 3.6a1 1 0 0 1-.2 1l-2.3 2.2z"/></svg>
-                            <span>Whatsapp / Telepon</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="mailto:smk@bppi.sch.id">
-                            <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2zm0 2v.5l8 5 8-5V8H4zm0 8h16v-5.3l-8 5-8-5V16z"/></svg>
-                            <span>Email</span>
-                        </a>
-                    </li>
-                    <li>
-                        <a href="https://www.instagram.com/smkbppi_be?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener">
-                            <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.8 2h8.4A5.8 5.8 0 0 1 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8A5.8 5.8 0 0 1 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2zm4.2 5a5 5 0 1 0 0 10 5 5 0 0 0 0-10zm0 2a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm5.2-3.5a1.2 1.2 0 1 0 0 2.4 1.2 1.2 0 0 0 0-2.4z"/></svg>
-                            <span>Instagram</span>
-                        </a>
-                    </li>
-                    <li>
-                        <span class="footer-static-row">
-                            <svg class="f-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z"/></svg>
-                            <span>Jl. Adipati Agung No. 23, Baleendah</span>
-                        </span>
-                    </li>
-                </ul>
-            </div>
-
-            <div class="footer-map">
-                <h3>Lokasi Sekolah</h3>
-                <div class="map-frame">
-                    <iframe src="https://www.google.com/maps?q=SMK+BPPI+Baleendah&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Peta Lokasi SMK BPPI Baleendah"></iframe>
-                </div>
-            </div>
+      <div class="container footer-grid">
+        <div class="footer-links-col">
+          <h3>Navigasi Cepat</h3>
+          <ul class="footer-nav">
+            <li><a href="index.html#Beranda">Beranda</a></li>
+            <li><a href="tentang.html">Tentang</a></li>
+            <li><a href="stafpengajar.html">Staf Pengajar</a></li>
+            <li><a href="fasilitas.html">Fasilitas</a></li>
+            <li><a href="ekstrakurikuler.html">Ekstrakurikuler</a></li>
+            <li><a href="lms.html">Masuk LMS</a></li>
+          </ul>
         </div>
 
-        <div class="footer-bottom">
-            <div class="container">
-                <p>&copy; 2026 SMK BPPI Baleendah. All Rights Reserved.</p>
-            </div>
+        <div class="footer-contact-col">
+          <h3>Kontak</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <a
+                href="https://wa.me/6285723045600"
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="f-icon" aria-hidden="true">📞</span>
+                <span>Whatsapp / Telepon</span>
+              </a>
+            </li>
+            <li>
+              <a href="mailto:smk@bppi.sch.id">
+                <span class="f-icon" aria-hidden="true">✉️</span>
+                <span>Email</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://www.instagram.com/smkbppi_be?utm_source=ig_web_button_share_sheet&hvrq=ZDNlZDc0MzIxNw=="
+                target="_blank"
+                rel="noopener"
+              >
+                <span class="f-icon" aria-hidden="true">📷</span>
+                <span>Instagram</span>
+              </a>
+            </li>
+            <li>
+              <span class="footer-static-row">
+                <span class="f-icon" aria-hidden="true">📍</span>
+                <span>Jl. Adipati Agung No. 23, Baleendah</span>
+              </span>
+            </li>
+          </ul>
         </div>
+
+        <div class="footer-map">
+          <h3>Lokasi Sekolah</h3>
+          <div class="map-frame">
+            <iframe
+              src="https://www.google.com/maps?q=SMK+BPPI+Baleendah&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Peta Lokasi SMK BPPI Baleendah"
+            >
+            </iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+          <p>&copy; 2026 SMK BPPI Baleendah. All Rights Reserved.</p>
+        </div>
+      </div>
     </footer>
 
     <script src="style.js"></script>
-</body>
+  </body>
 </html>
